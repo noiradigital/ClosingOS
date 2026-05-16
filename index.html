@@ -18,6 +18,8 @@
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
 
+  html { background: var(--text); overscroll-behavior: none; }
+
   body {
     font-family: 'Montserrat', sans-serif;
     background: var(--bg);
@@ -25,6 +27,7 @@
     min-height: 100vh;
     font-size: 14px;
     line-height: 1.6;
+    overscroll-behavior: none;
   }
 
   /* ── TIMER BAR ── */
@@ -439,13 +442,6 @@
 
   <button class="reset-btn" onclick="resetSection('pre',6)">Réinitialiser</button>
 
-  <div class="divider"></div>
-  <h3>Timer d'appel</h3>
-  <div style="display:flex;gap:10px;flex-wrap:wrap;">
-    <button class="reset-btn" onclick="startTimer()" style="border-color:var(--accent);color:var(--accent);">▶ Démarrer le timer</button>
-    <button class="reset-btn" onclick="stopTimer()">⏹ Arrêter</button>
-    <button class="reset-btn" onclick="resetTimer()">↺ Reset</button>
-  </div>
 </section>
 
 <!-- ════════════════════════════════════════════ CADRAGE -->
