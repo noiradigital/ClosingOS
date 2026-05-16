@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Closing OS — Noïra Digital</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,400;1,500;1,600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:     #F6F4F1;
+    --bg2:    #E8E4DE;
+    --mid:    #C0BBB3;
+    --accent: #A49485;
+    --deep:   #7F6F60;
+    --text:   #3F352F;
+    --white:  #FDFCFB;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Montserrat', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  /* ── TIMER BAR ── */
+  .timer-bar {
+    background: var(--text);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 8px 20px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .timer-display {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+    min-width: 54px;
+    text-align: center;
+  }
+  .timer-btn {
+    background: none;
+    border: 1px solid var(--deep);
+    color: var(--mid);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    padding: 4px 10px;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .timer-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* ── NAV ── */
+  nav {
+    background: var(--bg2);
+    border-bottom: 1px solid var(--mid);
+    display: flex;
+    overflow-x: auto;
+    scrollbar-width: none;
+    position: sticky;
+    top: 41px;
+    z-index: 99;
+  }
+  nav::-webkit-scrollbar { display: none; }
+  nav button {
+    flex-shrink: 0;
+    background: none;
+    border: none;
+    border-bottom: 3px solid transparent;
+    padding: 12px 16px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--deep);
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  nav button.active {
+    border-bottom-color: var(--accent);
+    color: var(--text);
+    font-weight: 600;
+  }
+  nav button:hover:not(.active) {
+    color: var(--text);
+    background: rgba(164,148,133,0.1);
+  }
+
+  /* ── SECTIONS ── */
+  .section { display: none; padding: 24px 20px 80px; max-width: 680px; margin: 0 auto; }
+  .section.active { display: block; }
+
+  /* ── TYPOGRAPHY ── */
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 28px;
+    color: var(--text);
+    margin-bottom: 6px;
+    line-height: 1.2;
+  }
+  .section-subtitle {
+    font-size: 11px;
+    font-weight: 300;
+    color: var(--accent);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+  }
+  h3 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 28px 0 12px;
+  }
+  p, li {
+    font-size: 13.5px;
+    color: var(--text);
+    margin-bottom: 8px;
+    font-weight: 400;
+  }
+  ul { padding-left: 16px; }
+  li { margin-bottom: 6px; }
+
+  /* ── SCRIPT BOXES ── */
+  .script {
+    background: var(--white);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 8px 8px 0;
+    padding: 14px 16px;
+    margin: 12px 0;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 16px;
+    color: var(--text);
+    line-height: 1.5;
+  }
+  .script .label {
+    font-family: 'Montserrat', sans-serif;
+    font-style: normal;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 6px;
+  }
+
+  /* ── ALERT / RULE BOX ── */
+  .rule {
+    background: var(--bg2);
+    border: 1px solid var(--mid);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 12px 0;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--deep);
+  }
+  .rule.warning {
+    background: #FAF0EB;
+    border-color: var(--accent);
+    color: var(--text);
+  }
+
+  /* ── CHECKLIST ── */
+  .checklist { list-style: none; padding: 0; }
+  .checklist li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 10px 14px;
+    background: var(--white);
+    border-radius: 8px;
+    margin-bottom: 8px;
+    cursor: pointer;
+    transition: background 0.15s;
+    border: 1px solid transparent;
+  }
+  .checklist li:hover { background: var(--bg2); }
+  .checklist li.checked {
+    background: var(--bg2);
+    border-color: var(--mid);
+  }
+  .checklist li.checked .item-text {
+    color: var(--accent);
+    text-decoration: line-through;
+    text-decoration-color: var(--mid);
+  }
+  .check-box {
+    width: 20px;
+    height: 20px;
+    min-width: 20px;
+    border: 2px solid var(--mid);
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.15s;
+    margin-top: 1px;
+  }
+  .checked .check-box {
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+  .check-box svg { display: none; }
+  .checked .check-box svg { display: block; }
+  .item-text { font-size: 13.5px; font-weight: 400; color: var(--text); flex: 1; }
+
+  /* ── OBJECTION TABLE ── */
+  .obj-row {
+    background: var(--white);
+    border-radius: 8px;
+    padding: 14px 16px;
+    margin-bottom: 10px;
+    border: 1px solid var(--bg2);
+  }
+  .obj-trigger {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+  }
+  .obj-trigger .tag {
+    font-size: 10px;
+    font-weight: 500;
+    padding: 2px 8px;
+    border-radius: 20px;
+    background: var(--bg2);
+    color: var(--deep);
+    letter-spacing: 0.06em;
+  }
+  .obj-trigger .arrow {
+    margin-left: auto;
+    color: var(--mid);
+    transition: transform 0.2s;
+    font-size: 12px;
+  }
+  .obj-row.open .arrow { transform: rotate(180deg); }
+  .obj-body { display: none; margin-top: 6px; }
+  .obj-row.open .obj-body { display: block; }
+
+  /* ── NOTES ── */
+  textarea {
+    width: 100%;
+    min-height: 120px;
+    background: var(--white);
+    border: 1px solid var(--mid);
+    border-radius: 8px;
+    padding: 14px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 13px;
+    color: var(--text);
+    resize: vertical;
+    margin-top: 10px;
+    outline: none;
+    transition: border-color 0.2s;
+    line-height: 1.7;
+  }
+  textarea:focus { border-color: var(--accent); }
+  textarea::placeholder { color: var(--mid); font-weight: 300; }
+
+  /* ── LIVE NOTES CARD ── */
+  .note-field { margin-bottom: 20px; }
+  .note-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--deep);
+    margin-bottom: 4px;
+  }
+
+  /* ── DIVIDER ── */
+  .divider {
+    height: 1px;
+    background: var(--mid);
+    margin: 24px 0;
+    opacity: 0.5;
+  }
+
+  /* ── BADGE ── */
+  .badge {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 20px;
+    margin-bottom: 8px;
+  }
+  .badge.red { background: #F7EAE8; color: #9B4C3F; }
+  .badge.green { background: #EBF2EE; color: #3F7B56; }
+  .badge.neutral { background: var(--bg2); color: var(--deep); }
+
+  /* ── RESET ── */
+  .reset-btn {
+    background: none;
+    border: 1px solid var(--mid);
+    border-radius: 6px;
+    padding: 8px 16px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--deep);
+    cursor: pointer;
+    margin-top: 16px;
+    transition: all 0.2s;
+  }
+  .reset-btn:hover { background: var(--bg2); color: var(--text); }
+
+  /* ── PROGRESS BAR ── */
+  .progress-wrap {
+    background: var(--bg2);
+    border-radius: 20px;
+    height: 4px;
+    margin: 16px 0 24px;
+    overflow: hidden;
+  }
+  .progress-bar {
+    height: 100%;
+    background: var(--accent);
+    border-radius: 20px;
+    transition: width 0.3s ease;
+  }
+  .progress-label {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--deep);
+    margin-bottom: 4px;
+  }
+
+  /* ── VALUE STACK ── */
+  .stack-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 14px;
+    border-radius: 6px;
+    margin-bottom: 6px;
+    background: var(--white);
+  }
+  .stack-label { font-size: 13px; font-weight: 500; color: var(--text); }
+  .stack-val { font-size: 13px; font-weight: 600; color: var(--accent); }
+  .stack-total {
+    background: var(--text);
+    color: var(--bg);
+    border-radius: 8px;
+    padding: 12px 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 8px;
+  }
+  .stack-total .label { font-size: 12px; font-weight: 500; }
+  .stack-total .val { font-size: 18px; font-weight: 600; color: var(--accent); }
+</style>
+</head>
+<body>
+
+<div class="timer-bar">
+  <button class="timer-btn" onclick="startTimer()">▶ Start</button>
+  <span class="timer-display" id="timerDisplay">00:00</span>
+  <button class="timer-btn" onclick="stopTimer()">⏹ Stop</button>
+  <button class="timer-btn" onclick="resetTimer()">↺ Reset</button>
+</div>
+
+<nav>
+  <button class="active" onclick="show('precall')">Pré-call</button>
+  <button onclick="show('cadrage')">Cadrage</button>
+  <button onclick="show('questionnement')">Questionnement</button>
+  <button onclick="show('pitch')">Pitch</button>
+  <button onclick="show('prix')">Prix</button>
+  <button onclick="show('objections')">Objections</button>
+  <button onclick="show('noshow')">No-show</button>
+  <button onclick="show('redflags')">Red flags</button>
+  <button onclick="show('notes')">Notes live</button>
+</nav>
+
+<!-- ════════════════════════════════════════════ PRÉ-CALL -->
+<section class="section active" id="precall">
+  <div class="section-title">Avant de décrocher</div>
+  <div class="section-subtitle">Pré-call checklist</div>
+
+  <div class="progress-label" id="pre-progress-label">0 / 6 validés</div>
+  <div class="progress-wrap"><div class="progress-bar" id="pre-progress-bar" style="width:0%"></div></div>
+
+  <ul class="checklist" id="precall-list">
+    <li onclick="toggleCheck(this,'pre0')">
+      <div class="check-box"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#F6F4F1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <span class="item-text">Fathom activé sur Chrome</span>
+    </li>
+    <li onclick="toggleCheck(this,'pre1')">
+      <div class="check-box"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#F6F4F1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <span class="item-text">Relis ses DMs — qui est-elle, ce qu'elle a dit</span>
+    </li>
+    <li onclick="toggleCheck(this,'pre2')">
+      <div class="check-box"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#F6F4F1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <span class="item-text">4 critères DM validés — douleur / autonomie / budget / urgence ≥ 7</span>
+    </li>
+    <li onclick="toggleCheck(this,'pre3')">
+      <div class="check-box"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#F6F4F1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <span class="item-text">Tu es dans la sélection, pas dans le besoin</span>
+    </li>
+    <li onclick="toggleCheck(this,'pre4')">
+      <div class="check-box"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#F6F4F1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <span class="item-text">Posture haute — c'est toi qui acceptes ou non de l'accompagner</span>
+    </li>
+    <li onclick="toggleCheck(this,'pre5')">
+      <div class="check-box"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#F6F4F1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <span class="item-text">Objectif = comprendre, pas convaincre</span>
+    </li>
+  </ul>
+
+  <button class="reset-btn" onclick="resetSection('pre',6)">Réinitialiser</button>
+
+  <div class="divider"></div>
+  <h3>Timer d'appel</h3>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;">
+    <button class="reset-btn" onclick="startTimer()" style="border-color:var(--accent);color:var(--accent);">▶ Démarrer le timer</button>
+    <button class="reset-btn" onclick="stopTimer()">⏹ Arrêter</button>
+    <button class="reset-btn" onclick="resetTimer()">↺ Reset</button>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════ CADRAGE -->
+<section class="section" id="cadrage">
+  <div class="section-title">Ouvrir l'appel</div>
+  <div class="section-subtitle">Brise-glace · Cadrage</div>
+
+  <h3>Brise-glace — 30 secondes</h3>
+  <div class="script">
+    <div class="label">Script</div>
+    "Ça va ? Tu m'entends bien ? Prends le temps, tranquille..."
+  </div>
+  <div class="rule">But : baisser sa garde. Elle sait qu'on va lui vendre quelque chose. Si tu commences directement par des questions → mode défense.</div>
+
+  <h3>Cadrage — 1 à 2 minutes</h3>
+  <p>3 éléments obligatoires :</p>
+
+  <div class="script">
+    <div class="label">Temps</div>
+    "T'as bien 30 à 40 minutes devant toi ?"
+  </div>
+  <div class="script">
+    <div class="label">Pourquoi on est là</div>
+    "On est là pour voir si je peux t'aider. Je vais te poser quelques questions pour comprendre ta situation exacte."
+  </div>
+  <div class="script">
+    <div class="label">2 options à la fin</div>
+    "Si c'est cohérent pour toi et pour moi, je te propose de rejoindre. Si c'est pas cohérent, je te le dis franchement — et c'est pas grave."
+  </div>
+
+  <div class="rule warning">⚠️ Sans cadrage → la prospect ne comprend pas pourquoi tu poses des questions. Elle se ferme.</div>
+</section>
+
+<!-- ════════════════════════════════════════════ QUESTIONNEMENT -->
+<section class="section" id="questionnement">
+  <div class="section-title">La phase qui close</div>
+  <div class="section-subtitle">Questionnement — 15 min minimum</div>
+
+  <div class="rule warning">⚠️ Minimum 15 minutes. Si tu pitches avant d'avoir tout ci-dessous → les objections arrivent après le prix.</div>
+
+  <h3>A — Situation actuelle</h3>
+  <div class="script">"Tu en es où concrètement en ce moment ? Tu travailles, tu études ?"</div>
+
+  <h3>B — Douleur en 3 couches</h3>
+  <p>Ne pas s'arrêter à la couche surface. Creuser jusqu'à la couche profonde.</p>
+  <div style="display:flex;flex-direction:column;gap:6px;margin:12px 0;">
+    <div class="stack-row"><span class="stack-label">Surface</span><span style="font-size:12px;color:var(--mid);">"Je veux faire mon argent"</span></div>
+    <div class="stack-row"><span class="stack-label">Intermédiaire</span><span style="font-size:12px;color:var(--mid);">"Je dépends encore de X"</span></div>
+    <div class="stack-row" style="border:1px solid var(--accent);"><span class="stack-label" style="color:var(--accent);">Profonde ✓</span><span style="font-size:12px;color:var(--text);font-style:italic;">"Je vis une vie que j'ai pas choisie"</span></div>
+  </div>
+  <div class="script">"Le fait de pas avoir de revenus à toi, ça t'impacte comment au quotidien ?"</div>
+  <div class="script">"Qu'est-ce que ça te coûte concrètement de rester dans cette situation ?"</div>
+  <div class="script">"Si dans 1 an t'es exactement au même endroit, tu te sens comment ?"</div>
+
+  <h3>C — Temps (multiplie la douleur)</h3>
+  <div class="script">"Ça fait combien de temps que tu vois ça sur les réseaux sans avoir encore sauté le pas ?"</div>
+  <div class="script">"Et pendant ce temps-là, qu'est-ce que t'as essayé de mettre en place ?"</div>
+  <div class="rule">→ Elle a essayé : "Qu'est-ce qui a pas marché ?" → traiter peur du scam<br>→ Elle a rien fait : c'est de la peur → aller en E</div>
+
+  <h3>D — Situation désirée + chiffre</h3>
+  <div class="script">"C'est quoi que tu veux vraiment ? Dans 6 mois tu te vois où ?"</div>
+  <div class="script">"Tu veux générer combien ?"</div>
+  <p style="font-size:12px;color:var(--accent);">→ Noter son chiffre — utilisé dans l'aversion à la perte</p>
+
+  <h3>E — Sa solution (elle dit elle-même ce dont elle a besoin)</h3>
+  <div class="script">"Selon toi, qu'est-ce qui te permettrait d'atteindre [son chiffre / son objectif] ?"</div>
+  <p style="font-size:12px;color:var(--mid);margin-top:6px;">→ Elle va dire : "un plan", "quelqu'un qui me guide", "des compétences", "un accompagnement"...<br>→ Tu valides : <em>"Exactement. C'est précisément ça que je t'apporte."</em></p>
+  <div class="rule" style="border-color:var(--accent);color:var(--accent);">🔑 Elle a dit elle-même avoir besoin de ce que tu vends. Ton pitch est déjà pré-vendu.</div>
+
+  <h3>F — Pattern (jamais dire "t'as peur")</h3>
+  <div class="script">"Qu'est-ce qui fait que t'as pas encore sauté le pas ?"</div>
+  <p>Elle verbalise. Quand c'est elle qui le dit :</p>
+  <div class="script">"Serait-il juste de dire que si t'as pas encore commencé, c'est une petite peur — peur d'investir dans le mauvais truc, peur que ça marche pas pour toi ?"</div>
+
+  <h3>G — Coût de l'inaction</h3>
+  <div class="script">
+    <div class="label">Backward framing</div>
+    "Là concrètement [Prénom], si il y a 6 mois tu t'étais fait accompagner, tu en serais où aujourd'hui ?"
+  </div>
+  <div class="script">
+    <div class="label">Le calcul</div>
+    "Tu m'as dit que tu veux [X]€/mois. Chaque mois sans agir, c'est [X]€ que tu laisses sur la table. Ça fait combien de mois ?"
+  </div>
+  <div class="script">
+    <div class="label">Le verrouillage</div>
+    "Pendant encore combien de temps t'as envie que ta peur prenne des décisions à ta place ?"
+  </div>
+  <div class="rule">Elle répond "j'ai plus envie." → peur traitée ✓</div>
+
+  <h3>H — Fausses croyances (traiter ici, pas après le prix)</h3>
+  <div class="obj-row">
+    <div class="obj-trigger" onclick="toggleObj(this.parentElement)">
+      <span>"C'est dur de trouver des clients"</span>
+      <span class="arrow">▾</span>
+    </div>
+    <div class="obj-body">
+      <div class="script">"Qu'est-ce qui te fait penser ça ? Les gens qui ont essayé seuls, sans plan, sans accompagnement ?"</div>
+    </div>
+  </div>
+  <div class="obj-row">
+    <div class="obj-trigger" onclick="toggleObj(this.parentElement)">
+      <span>"J'ai pas les compétences"</span>
+      <span class="arrow">▾</span>
+    </div>
+    <div class="obj-body">
+      <div class="script">"C'est exactement pour ça qu'on est là — tu n'as pas besoin de compétences au départ, tu les construis étape par étape."</div>
+    </div>
+  </div>
+  <div class="obj-row">
+    <div class="obj-trigger" onclick="toggleObj(this.parentElement)">
+      <span>"J'ai peur d'être arnaquée"</span>
+      <span class="arrow">▾</span>
+    </div>
+    <div class="obj-body">
+      <div class="script">"T'as raison d'être prudente. C'est pour ça que je sélectionne. Je ne vends qu'aux profils qui ont les conditions pour réussir."</div>
+    </div>
+  </div>
+  <div class="obj-row">
+    <div class="obj-trigger" onclick="toggleObj(this.parentElement)">
+      <span>"Le marché est saturé"</span>
+      <span class="arrow">▾</span>
+    </div>
+    <div class="obj-body">
+      <div class="script">"Les concurrentes font des ventes chaque jour. C'est pas le marché qui est saturé, c'est l'approche sans accompagnement."</div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+  <h3>Checklist avant de passer au pitch</h3>
+  <ul class="checklist" id="quest-list">
+    <li onclick="toggleCheck(this,'q0')"><div class="check-box"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#F6F4F1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="item-text">Situation actuelle ✓</span></li>
+    <li onclick="toggleCheck(this,'q1')"><div class="check-box"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#F6F4F1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="item-text">Situation désirée + chiffre noté ✓</span></li>
+    <li onclick="toggleCheck(this,'q2')"><div class="check-box"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#F6F4F1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="item-text">Douleur verbalisée par elle (couche profonde) ✓</span></li>
+    <li onclick="toggleCheck(this,'q3')"><div class="check-box"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#F6F4F1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="item-text">Pattern/peur nommé par elle ✓</span></li>
+    <li onclick="toggleCheck(this,'q4')"><div class="check-box"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#F6F4F1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="item-text">Elle a verbalisé avoir besoin d'un accompagnement / plan ✓</span></li>
+    <li onclick="toggleCheck(this,'q5')"><div class="check-box"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#F6F4F1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="item-text">Fausses croyances traitées ✓</span></li>
+  </ul>
+  <div class="rule warning">⚠️ Si une case est vide → ne pas passer au pitch.</div>
+  <button class="reset-btn" onclick="resetSection('q',6)">Réinitialiser</button>
+
+  <div class="divider"></div>
+  <h3>Permission de pitcher</h3>
+  <div class="script">"J'ai tout ce qu'il me faut pour savoir si je peux t'aider. Je pense que oui. T'as envie que je t'explique comment je travaille ?"</div>
+</section>
+
+<!-- ════════════════════════════════════════════ PITCH -->
+<section class="section" id="pitch">
+  <div class="section-title">Le pitch</div>
+  <div class="section-subtitle">3 à 4 minutes maximum</div>
+
+  <div class="rule warning">⚠️ Max 4 min. Elle ne doit pas couper. Si elle pose des questions → "Je t'explique tout, tu poses tes questions à la fin."</div>
+
+  <div class="obj-row" style="border:1px solid var(--mid);">
+    <div class="obj-trigger" onclick="toggleObj(this.parentElement)">
+      <span>Étape 1 — Relier à elle</span>
+      <span style="font-size:11px;color:var(--mid);">10 sec</span>
+      <span class="arrow">▾</span>
+    </div>
+    <div class="obj-body">
+      <div class="script">"Donc si j'ai bien compris, toi tu veux [ses mots exacts]. C'est exactement pour ça que je vais te parler de ce que je fais."</div>
+      <div class="rule">Utilise ses mots à elle. Elle s'entend. Le pitch part d'elle, pas d'un script.</div>
+    </div>
+  </div>
+
+  <div class="obj-row" style="border:1px solid var(--mid);">
+    <div class="obj-trigger" onclick="toggleObj(this.parentElement)">
+      <span>Étape 2 — Ce que c'est</span>
+      <span style="font-size:11px;color:var(--mid);">30 sec</span>
+      <span class="arrow">▾</span>
+    </div>
+    <div class="obj-body">
+      <div class="script">"En gros je vends des produits digitaux — des formations, des choses qu'on ne peut pas toucher mais qui se vendent entièrement en ligne. Pas de stock, pas de livraison."</div>
+      <div class="rule">Une phrase. Pas d'explication du marketing digital façon Coca-Cola. Si elle veut plus de détails, elle posera la question.</div>
+    </div>
+  </div>
+
+  <div class="obj-row" style="border:1px solid var(--mid);">
+    <div class="obj-trigger" onclick="toggleObj(this.parentElement)">
+      <span>Étape 3 — Les 2 façons de gagner</span>
+      <span style="font-size:11px;color:var(--mid);">1 min</span>
+      <span class="arrow">▾</span>
+    </div>
+    <div class="obj-body">
+      <div class="script">"T'as deux options. Soit tu crées ton propre produit digital. Soit — et c'est ce que font la plupart au départ — tu revends directement la formation et tu touches une commission à chaque vente. Ça veut dire que dès ta première vente, tu récupères ton investissement."</div>
+      <div class="rule">Si elle demande combien → "90%". Mais seulement si elle demande.</div>
+    </div>
+  </div>
+
+  <div class="obj-row" style="border:1px solid var(--mid);">
+    <div class="obj-trigger" onclick="toggleObj(this.parentElement)">
+      <span>Étape 4 — Ce que toi t'apportes + rareté</span>
+      <span style="font-size:11px;color:var(--mid);">30 sec</span>
+      <span class="arrow">▾</span>
+    </div>
+    <div class="obj-body">
+      <div class="script">"Ce qui change si tu passes par moi : tu es pas seule. Tu n'as plus à flipper de ne pas savoir par où commencer. Je te donne le Pack Pulse — le plan semaine par semaine, les scripts exacts pour tes DMs — et mon Telegram direct jusqu'à ta première vente. J'accompagne seulement 5 nouvelles clientes par mois pour rester vraiment disponible pour chacune."</div>
+    </div>
+  </div>
+
+  <div class="obj-row" style="border:1px solid var(--mid);">
+    <div class="obj-trigger" onclick="toggleObj(this.parentElement)">
+      <span>Étape 5 — Validation immédiate</span>
+      <span style="font-size:11px;color:var(--mid);">Obligatoire</span>
+      <span class="arrow">▾</span>
+    </div>
+    <div class="obj-body">
+      <div class="script">"Par rapport à ce que tu m'as dit sur [son problème dans ses mots], est-ce que tu vois comment ça pourrait t'aider ?"</div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════ PRIX -->
+<section class="section" id="prix">
+  <div class="section-title">Annoncer le prix</div>
+  <div class="section-subtitle">Value stack · Validation · Silence</div>
+
+  <h3>Validation avant le prix</h3>
+  <div class="script">"C'est clair pour toi ?" <br><span style="font-size:13px;">(répondre aux questions si besoin)</span></div>
+  <div class="script">"À combien de % ça te correspond ? Est-ce que ça t'aiderait à atteindre [son chiffre] ?"</div>
+  <div class="rule warning">Si elle dit moins de 100% → creuser ce qui manque. Annoncer le prix seulement quand c'est 100%.</div>
+
+  <h3>Value stack</h3>
+  <div class="stack-row"><span class="stack-label">Formation Code Liberté — accès à vie</span><span class="stack-val">497 €</span></div>
+  <div class="stack-row"><span class="stack-label">Pack Pulse — plan + scripts + guide anonyme</span><span class="stack-val">297 €</span></div>
+  <div class="stack-row"><span class="stack-label">Telegram personnel jusqu'à la 1ère vente</span><span class="stack-val">400 €</span></div>
+  <div class="stack-total">
+    <span class="label">Valeur totale</span>
+    <span class="val">1 194 €</span>
+  </div>
+
+  <h3>Annoncer le prix</h3>
+  <div class="script">"Pour 497€ tu as : la formation complète à vie, le Pack Pulse avec les scripts et le plan semaine par semaine, et mon Telegram personnel jusqu'à ta première vente. Soit 1 194€ de valeur. Et dès ta première vente en affiliation, tu récupères ton investissement. L'investissement, c'est 497€."</div>
+
+  <div class="rule" style="background:var(--text);color:var(--bg);border:none;font-size:15px;text-align:center;padding:16px;border-radius:8px;letter-spacing:0.06em;">
+    SILENCE. Rien d'autre. Pas "c'est pas si cher", pas d'excuse.
+  </div>
+
+  <h3>Si elle demande le paiement en plusieurs fois</h3>
+  <div class="script">"C'est possible de démarrer en 3 fois — 167€/mois."</div>
+</section>
+
+<!-- ════════════════════════════════════════════ OBJECTIONS -->
+<section class="section" id="objections">
+  <div class="section-title">Gérer les objections</div>
+  <div class="section-subtitle">Après le prix — logistique uniquement</div>
+
+  <div class="rule warning">⚠️ La seule objection normale après le prix = logistique du paiement. Tout le reste a été traité pendant le questionnement. Si une autre objection arrive → tu as pitché trop tôt.</div>
+
+  <div class="obj-row">
+    <div class="obj-trigger" onclick="toggleObj(this.parentElement)">
+      <span>"C'est trop cher"</span><span class="tag">Fréquent</span><span class="arrow">▾</span>
+    </div>
+    <div class="obj-body">
+      <div class="script">"Je comprends. Mis à part le côté financier, t'aurais d'autres hésitations ?"</div>
+      <div class="rule">→ Non, c'est que ça : proposer 3×167€<br>→ Tension, hésitation : c'est encore la peur → cause/symptôme ci-dessous</div>
+      <div class="script">
+        <div class="label">Cause / Symptôme</div>
+        "Le fait que 497€ te semble beaucoup en ce moment, c'est pas le problème — c'est le symptôme. Si t'avais déjà des revenus en ligne, 497€ c'est même pas une question. C'est exactement pour ça qu'on est là."
+      </div>
+    </div>
+  </div>
+
+  <div class="obj-row">
+    <div class="obj-trigger" onclick="toggleObj(this.parentElement)">
+      <span>"J'ai pas le budget maintenant"</span><span class="tag">Fréquent</span><span class="arrow">▾</span>
+    </div>
+    <div class="obj-body">
+      <div class="script">"C'est possible de démarrer en 3 fois — 167€/mois. Est-ce que ça change quelque chose ?"</div>
+      <div class="rule">→ Oui : aller au paiement<br>→ Non : noter pour relance à J+30. Ne pas forcer.</div>
+    </div>
+  </div>
+
+  <div class="obj-row">
+    <div class="obj-trigger" onclick="toggleObj(this.parentElement)">
+      <span>"J'ai besoin d'y réfléchir"</span><span class="tag">Fréquent</span><span class="arrow">▾</span>
+    </div>
+    <div class="obj-body">
+      <div class="rule">Ne jamais donner plus d'arguments logiques. Revenir à l'émotion.</div>
+      <div class="script">"Qu'est-ce qui te fait hésiter concrètement ?"</div>
+      <p>Elle verbalise. Retravailler le blocage spécifique. Ne jamais lâcher avant qu'elle ait exprimé sa vraie raison.</p>
+    </div>
+  </div>
+
+  <div class="obj-row">
+    <div class="obj-trigger" onclick="toggleObj(this.parentElement)">
+      <span>"J'en parle à mon copain / ma mère"</span><span class="arrow">▾</span>
+    </div>
+    <div class="obj-body">
+      <div class="script">"Est-ce que si tu trouvais quelque chose qui changeait vraiment ta situation, t'aurais besoin d'une permission pour le faire ?"</div>
+      <div class="rule">Ton bienveillant, pas agressif. C'est une vraie question, pas une attaque.</div>
+    </div>
+  </div>
+
+  <div class="obj-row">
+    <div class="obj-trigger" onclick="toggleObj(this.parentElement)">
+      <span>"Je reviens dans un mois"</span><span class="arrow">▾</span>
+    </div>
+    <div class="obj-body">
+      <div class="script">"Je peux pas te garantir que les conditions seront les mêmes dans un mois. Le Pack Pulse avec mon accompagnement inclus, c'est maintenant."</div>
+    </div>
+  </div>
+
+  <div class="obj-row">
+    <div class="obj-trigger" onclick="toggleObj(this.parentElement)">
+      <span>"J'ai déjà été arnaquée"</span><span class="arrow">▾</span>
+    </div>
+    <div class="obj-body">
+      <div class="rule">Normalement traité en questionnement. Si ça revient :</div>
+      <div class="script">"C'est pour ça que je sélectionne. Tu vois bien que j'aurais pu te dire oui directement sans te poser toutes ces questions."</div>
+    </div>
+  </div>
+
+  <div class="obj-row">
+    <div class="obj-trigger" onclick="toggleObj(this.parentElement)">
+      <span>"Et si j'arrive pas à vendre ?"</span><span class="arrow">▾</span>
+    </div>
+    <div class="obj-body">
+      <div class="script">"Tu es pas seule. Je suis là avec toi sur Telegram jusqu'à ta première vente. Et t'as les scripts DM prêts à l'emploi dans le Pack Pulse."</div>
+    </div>
+  </div>
+
+  <div class="obj-row">
+    <div class="obj-trigger" onclick="toggleObj(this.parentElement)" style="color:#9B4C3F;">
+      <span>⚠️ Incohérence prospect</span><span class="arrow">▾</span>
+    </div>
+    <div class="obj-body">
+      <div class="rule">"Dès demain j'attaque" puis "j'ai pas l'argent" → ne jamais laisser passer.</div>
+      <div class="script">"Attends, t'as dit tout à l'heure que t'étais prête. Qu'est-ce qui a changé ?"</div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════ NO-SHOW -->
+<section class="section" id="noshow">
+  <div class="section-title">No-show protocol</div>
+  <div class="section-subtitle">Elle se présente pas à l'appel</div>
+
+  <h3>Message 1 — Dans l'heure</h3>
+  <div class="script">"Hey [Prénom], on avait un appel là. Tout va bien ? Dis-moi si tu veux qu'on reprogramme."</div>
+
+  <h3>Message 2 — 24h après (pas de réponse)</h3>
+  <div class="script">"[Prénom] je veux pas te déranger. Si t'as plus envie c'est complètement ok, tu peux me le dire."</div>
+
+  <h3>Message 3 — 3 jours après (dernier)</h3>
+  <div class="script">"Je vais libérer le créneau qu'on avait. Si jamais tu veux reprendre la conversation, je suis là."</div>
+
+  <div class="rule warning">⚠️ Après ces 3 messages : archiver. Ne plus relancer. Les relances personnalisées (Chloé, Meryem, Lana…) sont dans ton CRM.</div>
+
+  <div class="divider"></div>
+  <h3>Règles de relance générale</h3>
+  <ul>
+    <li>Une relance par mois maximum</li>
+    <li>Jamais de relance commerciale brute — partir d'un point de votre conversation</li>
+    <li>Offrir une suite douce — call court, question ouverte. Jamais directement le lien d'achat</li>
+    <li>Pas de réponse après 2 relances → attendre 3 mois</li>
+  </ul>
+</section>
+
+<!-- ════════════════════════════════════════════ RED FLAGS -->
+<section class="section" id="redflags">
+  <div class="section-title">Red flags</div>
+  <div class="section-subtitle">Ne pas closer ces profils</div>
+
+  <div class="rule warning">Ces profils n'achètent pas, et si ils achètent, ils n'appliquent pas. Ne pas forcer.</div>
+
+  <ul class="checklist" style="cursor:default;">
+    <li style="cursor:default;border-left:3px solid #C0444A;">
+      <span style="font-size:18px;">🚩</span>
+      <span class="item-text">Mineure ou sans carte bancaire (à filtrer en DM — si ça passe quand même, sortir poliment)</span>
+    </li>
+    <li style="cursor:default;border-left:3px solid #C0444A;">
+      <span style="font-size:18px;">🚩</span>
+      <span class="item-text">Cherche un revenu "cette semaine" — urgence financière critique, dépend de la commission pour ses charges</span>
+    </li>
+    <li style="cursor:default;border-left:3px solid #C0444A;">
+      <span style="font-size:18px;">🚩</span>
+      <span class="item-text">Demande des garanties de résultats précis et chiffrés</span>
+    </li>
+    <li style="cursor:default;border-left:3px solid #C0444A;">
+      <span style="font-size:18px;">🚩</span>
+      <span class="item-text">Zéro autonomie décisionnelle — "il faut que j'en parle à X avant" sans pouvoir décider seule</span>
+    </li>
+    <li style="cursor:default;border-left:3px solid #C0444A;">
+      <span style="font-size:18px;">🚩</span>
+      <span class="item-text">A acheté plusieurs formations similaires, abandonnées à chaque fois sans appliquer</span>
+    </li>
+    <li style="cursor:default;border-left:3px solid #C0444A;">
+      <span style="font-size:18px;">🚩</span>
+      <span class="item-text">Demande si c'est "gratuit au début" ou cherche un accès sans payer</span>
+    </li>
+    <li style="cursor:default;border-left:3px solid #C0444A;">
+      <span style="font-size:18px;">🚩</span>
+      <span class="item-text">Urgence < 7/10 — ne pas closer, fixer un RDV dans 30 jours, nourrir via le contenu</span>
+    </li>
+    <li style="cursor:default;border-left:3px solid #C0444A;">
+      <span style="font-size:18px;">🚩</span>
+      <span class="item-text">Veut zéro contenu — "je veux pas montrer mon quotidien du tout, même anonymement"</span>
+    </li>
+  </ul>
+
+  <div class="divider"></div>
+  <h3>Message de sortie propre</h3>
+  <div class="script">"Merci pour ton message ! À ce stade, je pense pas être la bonne personne pour t'accompagner — mais garde un œil sur mon contenu, ça peut évoluer dans les prochains mois. 🤍"</div>
+</section>
+
+<!-- ════════════════════════════════════════════ NOTES LIVE -->
+<section class="section" id="notes">
+  <div class="section-title">Notes live</div>
+  <div class="section-subtitle">Pendant l'appel</div>
+
+  <div class="note-field">
+    <div class="note-label">Prénom + profil</div>
+    <textarea id="n-profil" placeholder="Prénom, âge, situation (étudiante / salariée), réseaux…" rows="2" oninput="saveNote('n-profil')"></textarea>
+  </div>
+  <div class="note-field">
+    <div class="note-label">Situation actuelle</div>
+    <textarea id="n-situation" placeholder="Ce qu'elle fait, ce qu'elle gagne, sa dépendance…" rows="2" oninput="saveNote('n-situation')"></textarea>
+  </div>
+  <div class="note-field">
+    <div class="note-label">Chiffre désiré / mois</div>
+    <textarea id="n-chiffre" placeholder="Ex: 500€/mois pour rembourser ses parents" rows="1" oninput="saveNote('n-chiffre')"></textarea>
+  </div>
+  <div class="note-field">
+    <div class="note-label">Douleur dans SES mots (couche profonde)</div>
+    <textarea id="n-douleur" placeholder="Citation exacte — utiliser dans le pitch…" rows="2" oninput="saveNote('n-douleur')"></textarea>
+  </div>
+  <div class="note-field">
+    <div class="note-label">Pattern identifié</div>
+    <textarea id="n-pattern" placeholder="Peur (de quoi exactement) / logistique réelle / autre…" rows="2" oninput="saveNote('n-pattern')"></textarea>
+  </div>
+  <div class="note-field">
+    <div class="note-label">Fausses croyances entendues</div>
+    <textarea id="n-croyances" placeholder="Ce qu'elle croit qui l'empêche…" rows="2" oninput="saveNote('n-croyances')"></textarea>
+  </div>
+  <div class="note-field">
+    <div class="note-label">% correspondance au pitch</div>
+    <textarea id="n-pourcent" placeholder="100% → annoncer le prix / Moins → creuser" rows="1" oninput="saveNote('n-pourcent')"></textarea>
+  </div>
+  <div class="note-field">
+    <div class="note-label">Objections reçues</div>
+    <textarea id="n-objections" placeholder="Ce qu'elle a dit, comment tu as répondu…" rows="2" oninput="saveNote('n-objections')"></textarea>
+  </div>
+  <div class="note-field">
+    <div class="note-label">Décision</div>
+    <textarea id="n-decision" placeholder="Close ✓ / Relance J+30 / No-fit / Reprogrammé…" rows="1" oninput="saveNote('n-decision')"></textarea>
+  </div>
+  <div class="note-field">
+    <div class="note-label">Prochaine étape</div>
+    <textarea id="n-next" placeholder="Envoyer lien paiement / Relancer le [date] / Archiver…" rows="2" oninput="saveNote('n-next')"></textarea>
+  </div>
+
+  <div class="divider"></div>
+  <button class="reset-btn" onclick="clearNotes()" style="border-color:#C0444A;color:#C0444A;">🗑 Effacer toutes les notes (nouvel appel)</button>
+</section>
+
+<script>
+// ── NAVIGATION
+function show(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  const btns = document.querySelectorAll('nav button');
+  const map = ['precall','cadrage','questionnement','pitch','prix','objections','noshow','redflags','notes'];
+  btns[map.indexOf(id)].classList.add('active');
+  window.scrollTo(0,0);
+}
+
+// ── CHECKBOXES with localStorage
+function toggleCheck(el, key) {
+  el.classList.toggle('checked');
+  localStorage.setItem('ck_'+key, el.classList.contains('checked') ? '1' : '0');
+  updateProgress();
+}
+
+function loadChecks() {
+  document.querySelectorAll('.checklist li[onclick]').forEach(li => {
+    const key = li.getAttribute('onclick').match(/'([^']+)'\)/)[1];
+    if (localStorage.getItem('ck_'+key) === '1') li.classList.add('checked');
+  });
+  updateProgress();
+}
+
+function resetSection(prefix, count) {
+  for (let i = 0; i < count; i++) {
+    localStorage.removeItem('ck_'+prefix+i);
+  }
+  document.querySelectorAll('.checklist li.checked').forEach(li => {
+    const key = li.getAttribute('onclick') && li.getAttribute('onclick').match(/'([^']+)'\)/)?.[1];
+    if (key && key.startsWith(prefix)) li.classList.remove('checked');
+  });
+  updateProgress();
+}
+
+function updateProgress() {
+  const total = 6;
+  let done = 0;
+  for (let i = 0; i < total; i++) {
+    if (localStorage.getItem('ck_pre'+i) === '1') done++;
+  }
+  const pct = Math.round((done/total)*100);
+  document.getElementById('pre-progress-bar').style.width = pct+'%';
+  document.getElementById('pre-progress-label').textContent = done + ' / ' + total + ' validés';
+}
+
+// ── OBJECTIONS accordion
+function toggleObj(el) {
+  el.classList.toggle('open');
+}
+
+// ── NOTES with localStorage
+function saveNote(id) {
+  localStorage.setItem('note_'+id, document.getElementById(id).value);
+}
+function loadNotes() {
+  ['n-profil','n-situation','n-chiffre','n-douleur','n-pattern','n-croyances','n-pourcent','n-objections','n-decision','n-next'].forEach(id => {
+    const saved = localStorage.getItem('note_'+id);
+    if (saved) document.getElementById(id).value = saved;
+  });
+}
+function clearNotes() {
+  if (!confirm('Effacer toutes les notes ? (Nouvel appel)')) return;
+  ['n-profil','n-situation','n-chiffre','n-douleur','n-pattern','n-croyances','n-pourcent','n-objections','n-decision','n-next'].forEach(id => {
+    localStorage.removeItem('note_'+id);
+    document.getElementById(id).value = '';
+  });
+}
+
+// ── TIMER
+let timerInterval, seconds = 0, running = false;
+function timerToggle() { running ? stopTimer() : startTimer(); }
+function startTimer() {
+  if (running) return;
+  running = true;
+  document.getElementById('callTimer').style.color = 'var(--accent)';
+  timerInterval = setInterval(() => {
+    seconds++;
+    const m = String(Math.floor(seconds/60)).padStart(2,'0');
+    const s = String(seconds%60).padStart(2,'0');
+    document.getElementById('timerDisplay').textContent = m+':'+s;
+  }, 1000);
+}
+function stopTimer() {
+  clearInterval(timerInterval);
+  running = false;
+  document.getElementById('callTimer').style.color = 'var(--deep)';
+}
+function resetTimer() {
+  stopTimer();
+  seconds = 0;
+  document.getElementById('timerDisplay').textContent = '00:00';
+}
+
+// ── INIT
+window.addEventListener('load', () => {
+  loadChecks();
+  loadNotes();
+});
+</script>
+</body>
+</html>
